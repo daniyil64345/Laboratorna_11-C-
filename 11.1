@@ -1,0 +1,42 @@
+#include <iostream>
+#include <iomanip>  
+using namespace std;
+
+struct Time {
+    int hour;
+    int minute;
+    int added_minutes;
+};
+
+int main() {
+    Time time1, time2;
+
+    cout << "Enter hours: ";
+    cin >> time1.hour;
+
+    if (time1.hour < 0 || time1.hour > 23) {
+        cout << "Invalid hour input!" << endl;
+        return 0;
+    }
+
+    cout << "Enter minutes: ";
+    cin >> time1.minute;
+
+    if (time1.minute < 0 || time1.minute > 59) {
+        cout << "Invalid minute input!" << endl;
+        return 0;
+    }
+
+    cout << "Enter minutes to add: ";
+    cin >> time1.added_minutes;
+
+    int total_minutes = time1.hour * 60 + time1.minute + time1.added_minutes;
+    time2.hour = (total_minutes / 60) % 24;
+    time2.minute = total_minutes % 60;
+
+    cout << "New time: "
+        << setw(2) << setfill('0') << time2.hour << ":"
+        << setw(2) << setfill('0') << time2.minute << endl;
+
+    return 0;
+}
