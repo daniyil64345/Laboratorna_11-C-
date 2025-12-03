@@ -1,0 +1,63 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+
+struct Date {
+    int hour = 0;   
+    int minute = 0; 
+};
+
+int main() {
+    Date start, end, duration;
+
+    cout << "Enter start time:\n";
+    cout << "Hours: ";
+    cin >> start.hour;
+    if (start.hour < 0 || start.hour > 23) {
+        cout << "Invalid hour input!" << endl;
+        return 0;
+    }
+
+    cout << "Minutes: ";
+    cin >> start.minute;
+    if (start.minute < 0 || start.minute > 59) {
+        cout << "Invalid minute input!" << endl;
+        return 0;
+    }
+
+    cout << "Enter end time:\n";
+    cout << "Hours: ";
+    cin >> end.hour;
+    if (end.hour < 0 || end.hour > 23) {
+        cout << "Invalid hour input!" << endl;
+        return 0;
+    }
+
+    cout << "Minutes: ";
+    cin >> end.minute;
+    if (end.minute < 0 || end.minute > 59) {
+        cout << "Invalid minute input!" << endl;
+        return 0;
+    }
+    int startTotal = start.hour * 60 + start.minute;
+    int endTotal = end.hour * 60 + end.minute;
+
+    int durationMinutes;
+    if (endTotal >= startTotal) {
+        durationMinutes = endTotal - startTotal;
+    }
+    else {
+  
+        durationMinutes = (24 * 60 - startTotal) + endTotal;
+    }
+
+    duration.hour = durationMinutes / 60;
+    duration.minute = durationMinutes % 60;
+
+    cout << "Duration: "
+        << setw(2) << setfill('0') << duration.hour << ":"
+        << setw(2) << setfill('0') << duration.minute << endl;
+
+    return 0;
+}
